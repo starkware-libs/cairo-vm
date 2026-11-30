@@ -4,11 +4,6 @@ on:
   pull_request:
     branches: [ '**' ]
 
-# TEST (do not merge): simulate the org read-only default token.
-permissions:
-  contents: read
-  packages: read
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
@@ -104,6 +99,8 @@ jobs:
 
 
   run-hyperfine:
+    permissions:
+      pull-requests: write
     strategy:
       matrix:
         program_state: [ modified, unmodified ]
