@@ -4,7 +4,12 @@ on:
   # At the end of every day
   - cron: "0 0 * * *"
   workflow_dispatch:
-    
+
+# TEST (do not merge): simulate the org read-only default token.
+permissions:
+  contents: read
+  packages: read
+
 jobs:
   run-fuzzers:
     runs-on: ubuntu-latest
