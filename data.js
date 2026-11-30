@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795705914143,
+  "lastUpdate": 1796037444278,
   "repoUrl": "https://github.com/starkware-libs/cairo-vm",
   "entries": {
     "Benchmark": [
@@ -134032,6 +134032,42 @@ window.BENCHMARK_DATA = {
             "name": "parse program",
             "value": 5392633,
             "range": "± 117225",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "161198342+idan-starkware@users.noreply.github.com",
+            "name": "Idan Shamam",
+            "username": "idan-starkware"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "99cef9a15a7da52adb4fe97c0938a57322bd5b61",
+          "message": "ci: explicit GITHUB_TOKEN permissions for jobs that write (#2410)\n\n* ci: TEST read-only default GITHUB_TOKEN (do not merge)\n\nSimulates the planned org default (contents: read, packages: read) on the\nworkflows that rely on the write default today, and adds temporary\npull_request triggers so the scheduled/push-only ones run on this PR.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: explicit GITHUB_TOKEN permissions for jobs that write\n\nThe org default GITHUB_TOKEN is moving to read-only (contents: read,\npackages: read). Give the jobs that write with the token explicit\njob-level permissions so they keep working after the switch.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T13:14:47+02:00",
+          "tree_id": "5c9b12ff11f36f4e93411c8cfbfe0c8ebd154171",
+          "url": "https://github.com/starkware-libs/cairo-vm/commit/99cef9a15a7da52adb4fe97c0938a57322bd5b61"
+        },
+        "date": 1796037437395,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "initialize",
+            "value": 8654,
+            "range": "± 241",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse program",
+            "value": 6867023,
+            "range": "± 327038",
             "unit": "ns/iter"
           }
         ]
