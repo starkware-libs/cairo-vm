@@ -10,6 +10,9 @@ env:
 
 jobs:
   fresh_run:
+    permissions:
+      contents: read
+      issues: write
     strategy:
         fail-fast: false
         matrix:

@@ -99,6 +99,8 @@ jobs:
 
 
   run-hyperfine:
+    permissions:
+      pull-requests: write
     strategy:
       matrix:
         program_state: [ modified, unmodified ]
