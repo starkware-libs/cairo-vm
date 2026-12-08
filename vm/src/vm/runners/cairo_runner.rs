@@ -20,6 +20,7 @@ use crate::{
 
 use crate::{
     hint_processor::hint_processor_definition::{HintProcessor, HintReference, RunHints},
+    serde::deserialize_program::Identifier,
     types::{
         errors::{math_errors::MathError, program_errors::ProgramError},
         exec_scope::ExecutionScopes,
@@ -30,11 +31,14 @@ use crate::{
     utils::is_subsequence,
     vm::{
         errors::{
+            cairo_run_errors::CairoRunError,
             memory_errors::{InsufficientAllocatedCellsError, MemoryError},
             runner_errors::RunnerError,
             trace_errors::TraceError,
             vm_errors::VirtualMachineError,
+            vm_exception::VmException,
         },
+        security::verify_secure_runner,
         {
             runners::builtin_runner::{
                 BitwiseBuiltinRunner, BuiltinRunner, EcOpBuiltinRunner, HashBuiltinRunner,
@@ -72,6 +76,12 @@ pub const ORDERED_BUILTIN_LIST: &[BuiltinName] = &[
     BuiltinName::add_mod,
     BuiltinName::mul_mod,
 ];
+
+/// Identifies a Cairo function entrypoint either by function name or by program counter.
+pub enum EntryPoint<'a> {
+    Name(&'a str),
+    Pc(usize),
+}
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CairoArg {
@@ -1229,6 +1239,79 @@ impl CairoRunner {
         self.vm.segments.finalize_zero_segment();
         self.segments_finalized = true;
         Ok(())
+    }
+
+    /// Resolves the entrypoint, builds the call stack, runs until the function's end PC,
+    /// and optionally verifies security constraints.
+    #[allow(clippy::result_large_err)]
+    pub fn run_from_entrypoint(
+        &mut self,
+        entrypoint: EntryPoint<'_>,
+        args: &[CairoArg],
+        verify_secure: bool,
+        program_segment_size: Option<usize>,
+        hint_processor: &mut dyn HintProcessor,
+    ) -> Result<(), CairoRunError> {
+        let entrypoint_pc = match entrypoint {
+            EntryPoint::Name(name) => self.get_function_pc(name)?,
+            EntryPoint::Pc(pc) => pc,
+        };
+        let stack = args
+            .iter()
+            .map(|arg| self.vm.segments.gen_cairo_arg(arg))
+            .collect::<Result<Vec<MaybeRelocatable>, VirtualMachineError>>()?;
+        let end =
+            self.initialize_function_entrypoint(entrypoint_pc, stack, MaybeRelocatable::from(0))?;
+        self.initialize_vm()?;
+        self.run_until_pc(end, hint_processor)
+            .map_err(|err| VmException::from_vm_error(self, err))?;
+        let is_proof_mode = self.is_proof_mode();
+        self.end_run(true, false, hint_processor, is_proof_mode)?;
+        if verify_secure {
+            verify_secure_runner(self, false, program_segment_size)?;
+        }
+        Ok(())
+    }
+
+    /// Resolves `__main__.<entrypoint>` to its PC, following alias chains.
+    #[allow(clippy::result_large_err)]
+    pub fn get_function_pc(&self, entrypoint: &str) -> Result<usize, CairoRunError> {
+        let full_name = format!("__main__.{entrypoint}");
+        let identifier = self
+            .program
+            .get_identifier(&full_name)
+            .ok_or_else(|| ProgramError::EntrypointNotFound(entrypoint.to_string()))?;
+        self.get_pc_from_identifier(identifier)
+    }
+
+    #[allow(clippy::result_large_err)]
+    pub(crate) fn get_pc_from_identifier(
+        &self,
+        identifier: &Identifier,
+    ) -> Result<usize, CairoRunError> {
+        match identifier.type_.as_deref() {
+            Some("function") => Ok(identifier.pc.ok_or(RunnerError::NoPC)?),
+            Some("alias") => {
+                let dest = identifier.destination.as_deref().ok_or_else(|| {
+                    ProgramError::AliasMissingDestination(
+                        identifier.full_name.as_deref().unwrap_or("").to_string(),
+                    )
+                })?;
+                let dest_id = self
+                    .program
+                    .get_identifier(dest)
+                    .ok_or_else(|| ProgramError::EntrypointNotFound(dest.to_string()))?;
+                self.get_pc_from_identifier(dest_id)
+            }
+            v => Err(ProgramError::InvalidIdentifierTypeForPc(
+                identifier
+                    .full_name
+                    .clone()
+                    .unwrap_or_else(|| "<unknown>".to_string()),
+                v.unwrap_or("<unknown>").to_string(),
+            )
+            .into()),
+        }
     }
 
     // Returns Ok(()) if there are enough allocated cells for the builtins.
