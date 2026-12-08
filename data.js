@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796037444278,
+  "lastUpdate": 1796760344284,
   "repoUrl": "https://github.com/starkware-libs/cairo-vm",
   "entries": {
     "Benchmark": [
@@ -134068,6 +134068,42 @@ window.BENCHMARK_DATA = {
             "name": "parse program",
             "value": 6867023,
             "range": "± 327038",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "146624637+leo-starkware@users.noreply.github.com",
+            "name": "leo-starkware",
+            "username": "leo-starkware"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "5281b34896963c884c69542e98f1c4e556e2bca8",
+          "message": "Prepare for v4.0.1. (#2413)",
+          "timestamp": "2026-12-08T19:49:15Z",
+          "tree_id": "8153f1f1c813284a585e58ef51c624717f58f716",
+          "url": "https://github.com/starkware-libs/cairo-vm/commit/5281b34896963c884c69542e98f1c4e556e2bca8"
+        },
+        "date": 1796760335542,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "initialize",
+            "value": 9915,
+            "range": "± 61",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse program",
+            "value": 8494985,
+            "range": "± 113179",
             "unit": "ns/iter"
           }
         ]
