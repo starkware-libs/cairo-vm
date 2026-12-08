@@ -4,8 +4,8 @@ use cairo_vm::types::builtin_name::BuiltinName;
 use cairo_vm::types::layout_name::LayoutName;
 use cairo_vm::types::relocatable::MaybeRelocatable;
 use cairo_vm::vm::errors::cairo_run_errors::CairoRunError;
+use cairo_vm::vm::runners::cairo_runner::EntryPoint;
 use cairo_vm::vm::runners::cairo_runner::{CairoArg, CairoRunner, RunResources};
-use cairo_vm::vm::runners::function_runner::EntryPoint;
 use cairo_vm::Felt252;
 
 use crate::hint_processor::Cairo1HintProcessor;

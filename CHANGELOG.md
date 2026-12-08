@@ -6,6 +6,10 @@ Releases v2.*.* and v3.* are not semver compatible (minor versions contained bre
 
 ---
 
+#### Upcoming Changes
+
+* fix: `CairoRunner::run_from_entrypoint`, `CairoRunner::get_function_pc` and `EntryPoint` move back to `cairo_runner` and are no longer gated behind the `test_utils` feature, restoring the entrypoint-running API that was available without features before 4.0.0. `new_for_testing`, `initialize_all_builtins`, `get_builtin_base` and `run_default_cairo0` remain in `function_runner` under `test_utils`
+
 #### [4.0.0] - 2026-11-26
 
 **Summary**: Major release. The Cairo 1 hint processor moves into its own `cairo1-hint-processor` crate, so `cairo-vm` no longer depends on `cairo-lang-*`. The VM rejects instructions not covered by a dedicated Stwo opcode component. `CairoRunner` is now built from a single `CairoRunConfig`. Adds a Stwo runner API, and caches decoded instructions for every segment code runs from.
