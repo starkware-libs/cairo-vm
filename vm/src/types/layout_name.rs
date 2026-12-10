@@ -5,6 +5,7 @@ use clap::{builder::PossibleValue, ValueEnum};
 use core::fmt::{self, Display};
 use serde::{Deserialize, Serialize};
 
+// TODO(yair): Consider removing layouts that have no remaining callers.
 /// Enum representing the name of a Cairo Layout
 #[cfg_attr(feature = "test_utils", derive(Arbitrary))]
 #[derive(Serialize, Deserialize, Debug, PartialEq, Copy, Clone, Eq, Hash)]
