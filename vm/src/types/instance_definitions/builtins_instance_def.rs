@@ -128,13 +128,13 @@ impl BuiltinsInstanceDef {
     pub(crate) fn recursive_large_output() -> BuiltinsInstanceDef {
         BuiltinsInstanceDef {
             output: true,
-            pedersen: Some(PedersenInstanceDef::new(Some(128))),
+            pedersen: None,
             range_check: Some(RangeCheckInstanceDef::default()),
             ecdsa: None,
-            bitwise: Some(BitwiseInstanceDef::new(Some(8))),
+            bitwise: Some(BitwiseInstanceDef::new(Some(64))),
             ec_op: None,
             keccak: None,
-            poseidon: Some(PoseidonInstanceDef::new(Some(8))),
+            poseidon: Some(PoseidonInstanceDef::new(Some(32))),
             range_check96: None,
             add_mod: None,
             mul_mod: None,
@@ -400,13 +400,13 @@ mod tests {
     fn get_builtins_recursive_large_output() {
         let builtins = BuiltinsInstanceDef::recursive_large_output();
         assert!(builtins.output);
-        assert!(builtins.pedersen.is_some());
+        assert!(builtins.pedersen.is_none());
         assert!(builtins.range_check.is_some());
         assert!(builtins.ecdsa.is_none());
-        assert!(builtins.bitwise.is_some());
+        assert_eq!(builtins.bitwise.unwrap().ratio, Some(64));
         assert!(builtins.ec_op.is_none());
         assert!(builtins.keccak.is_none());
-        assert!(builtins.poseidon.is_some());
+        assert_eq!(builtins.poseidon.unwrap().ratio, Some(32));
     }
 
     #[test]

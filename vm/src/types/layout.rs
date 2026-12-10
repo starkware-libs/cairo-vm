@@ -149,7 +149,7 @@ impl CairoLayout {
             memory_units_per_step: DEFAULT_MEMORY_UNITS_PER_STEP,
             builtins: BuiltinsInstanceDef::recursive_large_output(),
             public_memory_fraction: 8,
-            diluted_pool_instance_def: Some(DilutedPoolInstanceDef::default()),
+            diluted_pool_instance_def: Some(DilutedPoolInstanceDef::new(2, 4, 16)),
         }
     }
     pub(crate) fn recursive_with_poseidon() -> CairoLayout {
@@ -528,7 +528,7 @@ mod tests {
         assert_eq!(layout.public_memory_fraction, 8);
         assert_eq!(
             layout.diluted_pool_instance_def,
-            Some(DilutedPoolInstanceDef::default())
+            Some(DilutedPoolInstanceDef::new(2, 4, 16))
         );
     }
 
