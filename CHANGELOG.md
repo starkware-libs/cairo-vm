@@ -8,7 +8,7 @@ Releases v2.*.* and v3.* are not semver compatible (minor versions contained bre
 
 #### Upcoming Changes
 
-* fix: avoid Felt252 truncation in inv_mod_p_uint512 for primes larger than the Cairo prime [#2343](https://github.com/starkware-libs/cairo-vm/issues/2343)
+* fix: avoid Felt252 truncation in inv_mod_p_uint512 for primes larger than the Cairo prime [#2418](https://github.com/starkware-libs/cairo-vm/pull/2418)
 
 #### [4.0.1] - 2026-12-08
 
