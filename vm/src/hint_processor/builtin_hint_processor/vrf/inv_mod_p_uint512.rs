@@ -1,11 +1,10 @@
 use crate::hint_processor::builtin_hint_processor::secp::bigint_utils::Uint512;
 use crate::hint_processor::builtin_hint_processor::uint256_utils::Uint256;
-use crate::Felt252;
 use crate::{
-    hint_processor::hint_processor_definition::HintReference, math_utils::div_mod,
+    hint_processor::hint_processor_definition::HintReference, math_utils::div_mod_unsigned,
     serde::deserialize_program::ApTracking, vm::errors::hint_errors::HintError,
 };
-use num_bigint::BigInt;
+use num_bigint::BigUint;
 use num_traits::One;
 use std::collections::HashMap;
 
@@ -37,13 +36,9 @@ pub fn inv_mod_p_uint512(
 
     let p = Uint256::from_var_name("p", vm, ids_data, ap_tracking)?.pack();
 
-    let x_inverse_mod_p = Felt252::from(&div_mod(
-        &BigInt::one(),
-        &BigInt::from(x),
-        &BigInt::from(p),
-    )?);
+    let x_inverse_mod_p = div_mod_unsigned(&BigUint::one(), &x, &p)?;
 
-    let x_inverse_mod_p = Uint256::from(x_inverse_mod_p);
+    let x_inverse_mod_p = Uint256::from(&x_inverse_mod_p);
     x_inverse_mod_p.insert_from_var_name("x_inverse_mod_p", vm, ids_data, ap_tracking)?;
 
     Ok(())
@@ -159,6 +154,53 @@ mod tests {
                 .unwrap()
                 .into_owned(),
             felt_str!("5810892639608724280512701676461676039")
+        );
+    }
+
+    #[test]
+    fn run_inv_mod_p_uint512_result_above_cairo_prime() {
+        let mut vm = vm_with_range_check!();
+        add_segments!(vm, 3);
+
+        //Initialize fp
+        vm.run_context.fp = 25;
+
+        //Create hint data
+        let ids_data = non_continuous_ids_data![("x", -5), ("p", -10), ("x_inverse_mod_p", -20)];
+        // x = 2, whose inverse mod p ((p + 1) / 2) is larger than the Cairo prime
+        vm.segments = segments![
+            ((1, 20), 2), //ids.x.d0
+            ((1, 21), 0), // ids.x.d1
+            ((1, 22), 0), // ids.x.d2
+            ((1, 23), 0)  // ids.x.d3
+        ];
+        vm.insert_value(
+            Relocatable::from((1, 15)),
+            felt_str!("201385395114098847380338600778089168199"),
+        )
+        .expect("error setting ids.p");
+        vm.insert_value(
+            Relocatable::from((1, 16)),
+            felt_str!("64323764613183177041862057485226039389"),
+        )
+        .expect("error setting ids.p");
+
+        let mut exec_scopes = ExecutionScopes::new();
+        //Execute the hint
+        assert!(run_hint!(vm, ids_data, INV_MOD_P_UINT512, &mut exec_scopes).is_ok());
+
+        // Check VM inserts
+        assert_eq!(
+            vm.get_integer(Relocatable::from((1, 5)))
+                .unwrap()
+                .into_owned(),
+            felt_str!("270833881017518655421856604104928689828")
+        );
+        assert_eq!(
+            vm.get_integer(Relocatable::from((1, 6)))
+                .unwrap()
+                .into_owned(),
+            felt_str!("32161882306591588520931028742613019694")
         );
     }
 
