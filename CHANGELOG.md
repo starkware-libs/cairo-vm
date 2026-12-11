@@ -6,6 +6,10 @@ Releases v2.*.* and v3.* are not semver compatible (minor versions contained bre
 
 ---
 
+#### Upcoming Changes
+
+* fix: avoid Felt252 truncation in inv_mod_p_uint512 for primes larger than the Cairo prime [#2418](https://github.com/starkware-libs/cairo-vm/pull/2418)
+
 #### [4.0.1] - 2026-12-08
 
 * fix: `CairoRunner::run_from_entrypoint`, `CairoRunner::get_function_pc` and `EntryPoint` move back to `cairo_runner` and are no longer gated behind the `test_utils` feature, restoring the entrypoint-running API that was available without features before 4.0.0. `new_for_testing`, `initialize_all_builtins`, `get_builtin_base` and `run_default_cairo0` remain in `function_runner` under `test_utils`
