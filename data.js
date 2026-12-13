@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797176028448,
+  "lastUpdate": 1797196792245,
   "repoUrl": "https://github.com/starkware-libs/cairo-vm",
   "entries": {
     "Benchmark": [
@@ -134140,6 +134140,42 @@ window.BENCHMARK_DATA = {
             "name": "parse program",
             "value": 5215042,
             "range": "± 221415",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "146624637+leo-starkware@users.noreply.github.com",
+            "name": "leo-starkware",
+            "username": "leo-starkware"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "0a9993ea4f8847ce36cc1e341fa66f999b81d501",
+          "message": "Pin serde_json to 1.0.157. (#2419)",
+          "timestamp": "2026-12-13T21:05:13Z",
+          "tree_id": "4f2d11aabb76c44cbe87c3e2123d814546c463a2",
+          "url": "https://github.com/starkware-libs/cairo-vm/commit/0a9993ea4f8847ce36cc1e341fa66f999b81d501"
+        },
+        "date": 1797196785652,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "initialize",
+            "value": 10713,
+            "range": "± 512",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse program",
+            "value": 7694299,
+            "range": "± 167212",
             "unit": "ns/iter"
           }
         ]
