@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796760344284,
+  "lastUpdate": 1797176028448,
   "repoUrl": "https://github.com/starkware-libs/cairo-vm",
   "entries": {
     "Benchmark": [
@@ -134104,6 +134104,42 @@ window.BENCHMARK_DATA = {
             "name": "parse program",
             "value": 8494985,
             "range": "± 113179",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "heemankv@gmail.com",
+            "name": "Heemank Verma",
+            "username": "heemankv"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "f444733c4719b3d0a91dc303c8b8baeab2475df8",
+          "message": "Upgrade the Cairo PIE ZIP dependency to 9.0.5 (#2417)\n\n* Upgrade Cairo PIE ZIP dependency to 9.0.5\n\n* Document the Cairo PIE ZIP security update",
+          "timestamp": "2026-12-13T15:17:38Z",
+          "tree_id": "dc17ef36473926ff66fec981c2908161b1b42636",
+          "url": "https://github.com/starkware-libs/cairo-vm/commit/f444733c4719b3d0a91dc303c8b8baeab2475df8"
+        },
+        "date": 1797176022498,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "initialize",
+            "value": 5540,
+            "range": "± 114",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse program",
+            "value": 5215042,
+            "range": "± 221415",
             "unit": "ns/iter"
           }
         ]
