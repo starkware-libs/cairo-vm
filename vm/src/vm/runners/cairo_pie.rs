@@ -464,8 +464,11 @@ pub(super) mod serde_impl {
         where
             S: Serializer,
         {
-            // Note: This uses an API intended only for testing.
-            serde_json::Number::from_string_unchecked(self.0.to_string()).serialize(serializer)
+            self.0
+                .to_string()
+                .parse::<serde_json::Number>()
+                .map_err(serde::ser::Error::custom)?
+                .serialize(serializer)
         }
     }
 
@@ -536,7 +539,7 @@ pub(super) mod serde_impl {
         use lazy_static::lazy_static;
         lazy_static! {
             static ref CAIRO_PRIME_NUMBER: Number =
-                Number::from_string_unchecked(CAIRO_PRIME.to_string());
+                CAIRO_PRIME.to_string().parse().expect("valid number");
         }
 
         pub fn serialize<S>(_value: &(), serializer: S) -> Result<S::Ok, S::Error>
