@@ -9,6 +9,7 @@ Releases v2.*.* and v3.* are not semver compatible (minor versions contained bre
 #### Upcoming Changes
 
 * fix: Upgrade the Cairo PIE `zip` dependency to 9.0.5 to address security advisories [#2417](https://github.com/starkware-libs/cairo-vm/pull/2417)
+* chore: bump `serde_json` to 1.0.157 in `Cargo.lock`, and replace the removed `Number::from_string_unchecked` with `Number`'s `FromStr` in Cairo PIE serialization
 
 #### [4.0.1] - 2026-12-08
 
