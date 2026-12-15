@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797242718028,
+  "lastUpdate": 1797352827753,
   "repoUrl": "https://github.com/starkware-libs/cairo-vm",
   "entries": {
     "Benchmark": [
@@ -134212,6 +134212,42 @@ window.BENCHMARK_DATA = {
             "name": "parse program",
             "value": 6968834,
             "range": "± 88157",
+            "unit": "ns/iter"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "141148375+YairVaknin-starkware@users.noreply.github.com",
+            "name": "YairVaknin-starkware",
+            "username": "YairVaknin-starkware"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "ad3504391216988f7cee632861fb715c6d8f778f",
+          "message": "Remove Pedersen from the recursive_large_output layout. (#2416)\n\nSet the Bitwise and Poseidon ratios to 64 and 32 and allocate two\ndiluted-check units per step. Skip this layout in the factorial\ncomparison with cairo-lang 0.13.5, which uses the previous layout.\n\nCo-authored-by: Codex (gpt-6.2-astra) <noreply@openai.com>",
+          "timestamp": "2026-12-15T16:29:08Z",
+          "tree_id": "c0e8c1277a414252829d3c326ddcf7f6237e947a",
+          "url": "https://github.com/starkware-libs/cairo-vm/commit/ad3504391216988f7cee632861fb715c6d8f778f"
+        },
+        "date": 1797352818913,
+        "tool": "cargo",
+        "benches": [
+          {
+            "name": "initialize",
+            "value": 9608,
+            "range": "± 158",
+            "unit": "ns/iter"
+          },
+          {
+            "name": "parse program",
+            "value": 8660372,
+            "range": "± 217761",
             "unit": "ns/iter"
           }
         ]
