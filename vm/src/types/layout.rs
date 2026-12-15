@@ -149,7 +149,7 @@ impl CairoLayout {
             memory_units_per_step: DEFAULT_MEMORY_UNITS_PER_STEP,
             builtins: BuiltinsInstanceDef::recursive_large_output(),
             public_memory_fraction: 8,
-            diluted_pool_instance_def: Some(DilutedPoolInstanceDef::default()),
+            diluted_pool_instance_def: Some(DilutedPoolInstanceDef::new(2, 4, 16)),
         }
     }
     pub(crate) fn recursive_with_poseidon() -> CairoLayout {
@@ -522,13 +522,27 @@ mod tests {
     fn get_recursive_large_output_instance() {
         let layout = CairoLayout::recursive_large_output_instance();
         let builtins = BuiltinsInstanceDef::recursive_large_output();
+        let expected_builtins = BuiltinsInstanceDef {
+            output: true,
+            range_check: Some(RangeCheckInstanceDef::new(Some(8))),
+            bitwise: Some(BitwiseInstanceDef::new(Some(64))),
+            poseidon: Some(PoseidonInstanceDef::new(Some(32))),
+            ..BuiltinsInstanceDef::plain()
+        };
         assert_eq!(layout.name, LayoutName::recursive_large_output);
+        assert_eq!(layout.cpu_component_step, 1);
+        assert_eq!(layout.memory_units_per_step, 8);
         assert_eq!(layout.rc_units, 4);
+        assert_eq!(builtins, expected_builtins);
         assert_eq!(layout.builtins, builtins);
         assert_eq!(layout.public_memory_fraction, 8);
         assert_eq!(
             layout.diluted_pool_instance_def,
-            Some(DilutedPoolInstanceDef::default())
+            Some(DilutedPoolInstanceDef::new(2, 4, 16))
+        );
+        assert_eq!(
+            CairoLayout::new(LayoutName::recursive_large_output, None).unwrap(),
+            layout
         );
     }
 

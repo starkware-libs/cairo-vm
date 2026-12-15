@@ -6,6 +6,10 @@ Releases v2.*.* and v3.* are not semver compatible (minor versions contained bre
 
 ---
 
+#### Upcoming Changes
+
+* Remove the Pedersen builtin from `recursive_large_output`. The layout now allocates one Bitwise instance per 64 steps, one Poseidon instance per 32 steps, and two diluted-check units per step. Proof-mode runs require a prover and verifier built for the updated layout.
+
 #### [4.0.2] - 2026-12-14
 
 * fix: Upgrade the Cairo PIE `zip` dependency to 9.0.5 to address security advisories [#2417](https://github.com/starkware-libs/cairo-vm/pull/2417)
