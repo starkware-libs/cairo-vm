@@ -6,9 +6,11 @@ Releases v2.*.* and v3.* are not semver compatible (minor versions contained bre
 
 ---
 
-#### Upcoming Changes
+#### [4.1.0] - 2026-12-16
 
-* Remove the Pedersen builtin from `recursive_large_output`. The layout now allocates one Bitwise instance per 64 steps, one Poseidon instance per 32 steps, and two diluted-check units per step. Proof-mode runs require a prover and verifier built for the updated layout.
+* `recursive_large_output` no longer supports the Pedersen builtin. Programs that use Pedersen must select another layout. [#2416](https://github.com/starkware-libs/cairo-vm/pull/2416)
+  * In proof mode, the AIR public input now lists six memory segments instead of seven. Use a prover and verifier that support the updated layout.
+  * The layout allocates one Bitwise instance per 64 steps, one Poseidon instance per 32 steps, and two diluted-check units per step.
 
 #### [4.0.2] - 2026-12-14
 
